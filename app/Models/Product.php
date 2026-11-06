@@ -7,7 +7,7 @@ use SoftDeletes;
 
 class Product extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'description', 'base_price', 'is_active'];
+protected $fillable = ['category_id', 'name', 'slug', 'description', 'base_price', 'is_active'];
 protected $casts = ['is_active' => 'boolean'];
 
 public function category() { return $this->belongsTo(Category::class); }
