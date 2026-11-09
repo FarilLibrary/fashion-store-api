@@ -4,6 +4,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\AddressController;
+use App\Http\Controllers\Api\V1\CartController;
+use App\Http\Controllers\Api\V1\OrderController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -26,4 +29,17 @@ Route::prefix('v1')->group(function () {
         });
     });
 
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::apiResource('addresses', AddressController::class)->except('show');
+    
+        Route::get('/cart', [CartController::class, 'index']);
+        Route::post('/cart/items', [CartController::class, 'store']);
+        Route::patch('/cart/items/{id}', [CartController::class, 'update']);
+        Route::delete('/cart/items/{id}', [CartController::class, 'destroy']);
+
+        Route::post('/checkout', [OrderController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/{id}', [OrderController::class, 'show']);
+        Route::post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+    });
 });

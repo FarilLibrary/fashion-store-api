@@ -16,7 +16,9 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
-
+    public function addresses() { return $this->hasMany(Address::class); }
+    public function cart() { return $this->hasOne(Cart::class); }
+    public function orders() { return $this->hasMany(Order::class); }
     /**
      * The attributes that are mass assignable.
      *
