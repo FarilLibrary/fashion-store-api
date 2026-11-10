@@ -23,4 +23,16 @@ protected $casts = [
 
 public function user() { return $this->belongsTo(User::class); }
 public function items() { return $this->hasMany(OrderItem::class); }
+
+public function payments() { return $this->hasMany(Payment::class); }
+
+public function releaseStock(): void
+{
+    foreach ($this->items()->orderBy('variant_id')->get() as $item) {
+        if ($item->variant_id) {
+            ProductVariant::whereKey($item->variant_id)
+                ->increment('stock', $item->quantity);
+        }
+    }
+}
 }

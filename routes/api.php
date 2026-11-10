@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\AddressController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\OrderController;
+use App\Http\Controllers\Api\V1\PaymentController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -29,6 +30,8 @@ Route::prefix('v1')->group(function () {
         });
     });
 
+    Route::post('/payments/webhook', [PaymentController::class, 'webhook']);
+
     Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('addresses', AddressController::class)->except('show');
     
@@ -41,5 +44,6 @@ Route::prefix('v1')->group(function () {
         Route::get('/orders', [OrderController::class, 'index']);
         Route::get('/orders/{id}', [OrderController::class, 'show']);
         Route::post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+        Route::post('/orders/{id}/pay', [PaymentController::class, 'pay'])->middleware('throttle:10,1');
     });
 });
