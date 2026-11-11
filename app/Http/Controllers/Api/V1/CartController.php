@@ -35,7 +35,8 @@ class CartController extends Controller
 
     public function index(Request $request)
     {
-        return new CartResource($this->loaded($this->cart($request)));
+        return (new CartResource($this->loaded($this->cart($request))))
+            ->response()->setStatusCode(200);
     }
 
     public function store(CartItemRequest $request)
