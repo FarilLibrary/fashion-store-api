@@ -9,9 +9,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Sanctum\HasApiTokens;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -19,6 +20,11 @@ class User extends Authenticatable
     public function addresses() { return $this->hasMany(Address::class); }
     public function cart() { return $this->hasOne(Cart::class); }
     public function orders() { return $this->hasMany(Order::class); }
+    
+    public function canAccessPanel(Panel $panel): bool
+{
+    return $this->hasRole('admin');
+}
     /**
      * The attributes that are mass assignable.
      *

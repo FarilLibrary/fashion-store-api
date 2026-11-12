@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
+use SoftDeletes;
 protected $fillable = ['category_id', 'name', 'slug', 'description', 'base_price', 'is_active'];
 protected $casts = ['is_active' => 'boolean'];
 

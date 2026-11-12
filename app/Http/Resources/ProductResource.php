@@ -4,6 +4,8 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Filament\Resources\Products\RelationManagers\ImagesRelationManager;
+use App\Filament\Resources\Products\RelationManagers\VariantsRelationManager;
 
 class ProductResource extends JsonResource
 {
@@ -27,4 +29,11 @@ class ProductResource extends JsonResource
             'images'      => ProductImageResource::collection($this->whenLoaded('images')),
         ];
     }
+    public static function getRelations(): array
+{
+    return [
+        VariantsRelationManager::class,
+        ImagesRelationManager::class,
+    ];
+}
 }
