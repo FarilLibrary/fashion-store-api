@@ -16,13 +16,6 @@ use Midtrans\Snap;
 
 class PaymentController extends Controller
 {
-    private function configureMidtrans(): void
-    {
-        MidtransConfig::$serverKey    = config('midtrans.server_key');
-        MidtransConfig::$isProduction = (bool) config('midtrans.is_production');
-        MidtransConfig::$isSanitized  = true;
-        MidtransConfig::$is3ds        = true;
-    }
 
     public function pay(Request $request, int $id)
     {
@@ -44,7 +37,6 @@ class PaymentController extends Controller
             ->first();
 
         if (! $payment) {
-            $this->configureMidtrans();
 
             $items = $order->items->map(fn ($i) => [
                 'id'       => (string) $i->variant_id,
@@ -78,9 +70,8 @@ class PaymentController extends Controller
             ];
 
             try {
-                $snap = Snap::createTransaction($params);
-            } catch (Exception $e) {
-                Log::error('Midtrans createTransaction gagal: ' . $e->getMessage());
+                $snap = app(\App\Services\SnapGateway::class)->createTransaction($params);
+            } catch (Exception $e) {                Log::error('Midtrans createTransaction gagal: ' . $e->getMessage());
 
                 return response()->json([
                     'message' => 'Gagal membuat transaksi pembayaran. Coba lagi nanti.',
